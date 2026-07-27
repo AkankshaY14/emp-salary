@@ -8,6 +8,8 @@ import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, CartesianGrid, Cell 
 } from 'recharts';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 export default function App() {
   const [activeTab, setActiveTab] = useState('analytics');
   
@@ -49,7 +51,7 @@ export default function App() {
 
   // Load executive stats from Express API
   useEffect(() => {
-    fetch('/api/stats')
+    fetch(`${API_BASE}/api/stats`)
       .then(res => res.json())
       .then(data => {
         setStats(data);
@@ -73,7 +75,7 @@ export default function App() {
       sortOrder,
     });
 
-    fetch(`/api/employees?${params.toString()}`)
+    fetch(`${API_BASE}/api/employees?${params.toString()}`)
       .then(res => res.json())
       .then(data => {
         setEmployees(data.data || []);
@@ -104,7 +106,7 @@ export default function App() {
   const handleQaFetch = (qId, customText = '') => {
     setSelectedQuestion(qId);
     setLoadingQa(true);
-    fetch('/api/qa', {
+    fetch(`${API_BASE}/api/qa`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ questionId: qId, customQuery: customText })
@@ -129,7 +131,7 @@ export default function App() {
   // Run Simulator
   const handleSimulate = () => {
     setLoadingSim(true);
-    fetch('/api/simulate', {
+    fetch(`${API_BASE}/api/simulate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ department: simDept, country: simCountry, increasePct: simPct })
